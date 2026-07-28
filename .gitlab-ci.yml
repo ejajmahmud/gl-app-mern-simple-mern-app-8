@@ -1,0 +1,27 @@
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  tags:
+    - mishael_sis624
+  script:
+    - docker --version
+    - docker compose version
+
+build:
+  stage: build
+  tags:
+    - mishael_sis624
+  script:
+    - docker compose build
+
+deploy:
+  stage: deploy
+  tags:
+    - mishael_sis624
+  script:
+    - docker compose down || true
+    - docker compose up -d --remove-orphans
